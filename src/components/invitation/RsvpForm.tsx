@@ -28,7 +28,11 @@ export function RsvpForm() {
         setLoading(true);
         setError(null);
         try {
-          const res = await fetch("/api/rsvp", {
+          const apiUrl =
+            window.location.hostname === "localhost"
+              ? "http://localhost:3001/api/rsvp"
+              : "/api/rsvp";
+          const res = await fetch(apiUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, attending, note }),
